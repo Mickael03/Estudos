@@ -1,0 +1,8 @@
+path = 'c:/Users/Mickael/OneDrive/Projects/Curso Intensivo de Python/python_work/capitulo_10/Arquivos_txt/'
+
+filename = path + 'guest.txt'
+
+nome = input('Insirar seu nome: ')
+
+with open(filename,'a') as file_object:
+    file_object.write(nome + '\n')
