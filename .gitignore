@@ -1,0 +1,5 @@
+# Pasta dos dados de compilação do código
+**/__pycache__/
+
+# Exclusão de arquivos PDF
+*.pdf
