@@ -1,13 +1,5 @@
-<<<<<<< HEAD
-#Ignora os arquivos pdf dos livros
-
-/Curso Intensivo de Python/Curso Intensivo de Python.pdf
-/Data Science do Zero/Data Science do zero.pdf
-/Python para análise de dados/Python para análise de dados.pdf
-=======
 # Pasta dos dados de compilação do código
 **/__pycache__/
 
 # Exclusão de arquivos PDF
 *.pdf
->>>>>>> curso_intensivo
