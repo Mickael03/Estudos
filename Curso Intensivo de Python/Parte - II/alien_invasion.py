@@ -3,6 +3,7 @@ import game_functions as gf
 
 from settings import Settings
 from ship import Ship
+from pygame.sprite import Group
 
 def run_game():
 
@@ -15,15 +16,23 @@ def run_game():
     pygame.display.set_caption("Alien Invasion") # título da janela
     
     # Cria a nave
-    ship = Ship(screen)
+    ship = Ship(ai_settings,screen)
+    # Cria um grupo no qual serão armazenados os projéteis
+    bullets = Group()
 
     # Inicia o laço de eventos
     while True:
         
         # Verifica eventos de teclado e mouse
-        gf.check_events()
+        gf.check_events(ai_settings, screen, ship, bullets)
+        
+        # verificar a condições da nave
+        ship.upgrade()
 
+        # Livra-se dos projéteis que desapareceram
+        gf.update_bullets(bullets)
+               
         # Atualiza a tela
-        gf.update_screen(ai_settings, screen, ship)
+        gf.update_screen(ai_settings, screen, ship, bullets)
 
 run_game()
