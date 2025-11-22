@@ -12,6 +12,8 @@ def check_keydown_events(event, ai_settings, screen, ship, bullets):
     elif event.key == pygame.K_SPACE:
         # Cria um novo projétil e o adiciona ao grupo de projéteis
         fire_bullet(ai_settings,screen, ship, bullets)
+    elif event.key == pygame.K_q:
+        sys.exit()
 
 def check_keyup_events(event, ship):
     """Responde a solturas de teclas."""
@@ -31,7 +33,7 @@ def check_events(ai_settings, screen, ship, bullets):
         elif event.type == pygame.KEYUP:
             check_keyup_events(event, ship)
 
-def update_screen(ai_settings, screen, ship, bullets):
+def update_screen(ai_settings, screen, ship, alien, bullets):
     """Atualiza as imagens na tela e alterna para a nova tela."""
     
     # Redesenha a tela a cada passagem pelo laço.
@@ -42,6 +44,7 @@ def update_screen(ai_settings, screen, ship, bullets):
         bullet.draw_bullet()
     
     ship.blitme()
+    alien.blitme()
 
     # Deixa a tela mais recente visível.
     pygame.display.flip()

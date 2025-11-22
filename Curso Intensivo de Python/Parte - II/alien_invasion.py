@@ -3,6 +3,7 @@ import game_functions as gf
 
 from settings import Settings
 from ship import Ship
+from alien import Alien
 from pygame.sprite import Group
 
 def run_game():
@@ -20,6 +21,9 @@ def run_game():
     # Cria um grupo no qual serão armazenados os projéteis
     bullets = Group()
 
+    # Cria um alienígena
+    alien = Alien(ai_settings, screen)
+
     # Inicia o laço de eventos
     while True:
         
@@ -33,6 +37,6 @@ def run_game():
         gf.update_bullets(bullets)
                
         # Atualiza a tela
-        gf.update_screen(ai_settings, screen, ship, bullets)
+        gf.update_screen(ai_settings, screen, ship, alien, bullets)
 
 run_game()
