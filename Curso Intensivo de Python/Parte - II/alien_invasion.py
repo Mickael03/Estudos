@@ -16,13 +16,13 @@ def run_game():
     screen = pygame.display.set_mode((ai_settings.screen_width, ai_settings.screen_height)) # dimensões
     pygame.display.set_caption("Alien Invasion") # título da janela
     
-    # Cria a nave
+    # Cria uma espaçonave. um grupo de projéteis e um grupo de alienígenas
     ship = Ship(ai_settings,screen)
-    # Cria um grupo no qual serão armazenados os projéteis
     bullets = Group()
+    aliens = Group()
 
-    # Cria um alienígena
-    alien = Alien(ai_settings, screen)
+    # Cria a frota de alienígenas
+    gf.create_fleet(ai_settings, screen, ship, aliens)
 
     # Inicia o laço de eventos
     while True:
@@ -35,8 +35,11 @@ def run_game():
 
         # Livra-se dos projéteis que desapareceram
         gf.update_bullets(bullets)
-               
+        
+        # Atualiza a posição dos alienígenas
+        gf.update_aliens(ai_settings, aliens)
+
         # Atualiza a tela
-        gf.update_screen(ai_settings, screen, ship, alien, bullets)
+        gf.update_screen(ai_settings, screen, ship, aliens, bullets)
 
 run_game()
