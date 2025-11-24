@@ -1,8 +1,10 @@
 import sys
 import pygame
+from scipy import stats
 
 from bullet import Bullet
 from alien import Alien
+from time import sleep
 
 def check_keydown_events(event, ai_settings, screen, ship, bullets):
     """Responde a pressionamentos de teclas."""
@@ -50,7 +52,18 @@ def update_screen(ai_settings, screen, ship, aliens, bullets):
     # Deixa a tela mais recente visível.
     pygame.display.flip()
 
-def update_bullets(bullets):
+def check_bullet_alien_collisions(ai_settings, screen, ship, aliens, bullets):
+    """Responde a colisões entre projéteis e alienígenas."""
+    
+    # Remove qualquer projétil e alienígena que tenham colidido.
+    collisions = pygame.sprite.groupcollide(bullets, aliens, True, True)
+
+    if len(aliens) == 0:
+        # Destrói os projéteis existentes e cria uma nova frota
+        bullets.empty()
+        create_fleet(ai_settings, screen, ship, aliens)
+
+def update_bullets(ai_settings, screen, ship, aliens, bullets):
     """ Atualiza a posição dos projéteis e se livra dos projéteis antigos"""
 
     # Atualiza as posições dos projéteis
@@ -60,6 +73,7 @@ def update_bullets(bullets):
     for bullet in bullets.copy():
         if bullet.rect.bottom <= 0:
             bullets.remove(bullet)
+        check_bullet_alien_collisions(ai_settings, screen, ship, aliens, bullets)
 
 def fire_bullet(ai_settings, screen, ship, bullets):
     """Dispara um projétil se o limite ainda não foi alcançado"""
@@ -123,7 +137,43 @@ def change_fleet_direction(ai_settings, aliens):
         alien.rect.y += ai_settings.fleet_drop_speed
     ai_settings.fleet_direction *= -1
 
-def update_aliens(ai_settings, aliens):
+def update_aliens(ai_settings, stats, screen, ship, aliens, bullets):
     """Verifica se a frota está em uma borda e então atualiza as posições de todos os alienígenas na frota."""
+    
     check_fleet_edges(ai_settings, aliens)
+
+    # Verifica se houve colisão entre alienígenas e a espaçonave
+    check_aliens_bottom(ai_settings, stats, screen, ship, aliens, bullets)
+    if pygame.sprite.spritecollideany(ship, aliens):
+        ship_hit(ai_settings, stats, screen, ship, aliens, bullets)
+        print("A espaçonave foi atingida!")
     aliens.update()
+
+def ship_hit(ai_settings, stats, screen, ship, aliens, bullets):
+    """Responde ao fato de a espaçonave ter sido atingida por um alienígena."""
+
+    # Decrementa ships_left
+    if stats.ships_left > 0: 
+        stats.ships_left -= 1
+
+        # Esvazia a lista de alienógenas e de projéteis
+        aliens.empty()
+        bullets.empty()
+
+        # Cria uma nova frota e centraliza a espaçonave
+        create_fleet(ai_settings, screen, ship, aliens)
+        ship.center_ship()
+
+        # Faz uma pausa
+        sleep(1.0)
+    else:
+        stats.game_active = False
+
+def check_aliens_bottom(ai_settings, stats, screen, ship, aliens, bullets):
+    """Verifica se algum alienígena alcançou a parte inferior da tela."""
+    screen_rect = screen.get_rect()
+    for alien in aliens.sprites():
+        if alien.rect.bottom >= screen_rect.bottom:
+            # Trata esse caso do mesmo modo que se a espaçonave tivesse sido atingida
+            ship_hit(ai_settings, stats, screen, ship, aliens, bullets)
+            break

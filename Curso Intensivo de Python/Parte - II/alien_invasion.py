@@ -5,6 +5,7 @@ from settings import Settings
 from ship import Ship
 from alien import Alien
 from pygame.sprite import Group
+from game_stats import GameStats
 
 def run_game():
 
@@ -16,6 +17,9 @@ def run_game():
     screen = pygame.display.set_mode((ai_settings.screen_width, ai_settings.screen_height)) # dimensões
     pygame.display.set_caption("Alien Invasion") # título da janela
     
+    # Cria uma instância para armazenar estatísticas do jogo
+    stats = GameStats(ai_settings)
+
     # Cria uma espaçonave. um grupo de projéteis e um grupo de alienígenas
     ship = Ship(ai_settings,screen)
     bullets = Group()
@@ -30,16 +34,18 @@ def run_game():
         # Verifica eventos de teclado e mouse
         gf.check_events(ai_settings, screen, ship, bullets)
         
-        # verificar a condições da nave
-        ship.upgrade()
+        if stats.game_active:
 
-        # Livra-se dos projéteis que desapareceram
-        gf.update_bullets(bullets)
-        
-        # Atualiza a posição dos alienígenas
-        gf.update_aliens(ai_settings, aliens)
+            # verificar a condições da nave
+            ship.upgrade()
 
-        # Atualiza a tela
-        gf.update_screen(ai_settings, screen, ship, aliens, bullets)
+            # Livra-se dos projéteis que desapareceram
+            gf.update_bullets(ai_settings, screen, ship, aliens, bullets)
+            
+            # Atualiza a posição dos alienígenas
+            gf.update_aliens(ai_settings, stats, screen, ship, aliens, bullets)
+
+            # Atualiza a tela
+            gf.update_screen(ai_settings, screen, ship, aliens, bullets)
 
 run_game()
