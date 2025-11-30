@@ -6,6 +6,7 @@ from ship import Ship
 from alien import Alien
 from pygame.sprite import Group
 from game_stats import GameStats
+from button import Button
 
 def run_game():
 
@@ -16,6 +17,7 @@ def run_game():
     ai_settings = Settings() # Configurações
     screen = pygame.display.set_mode((ai_settings.screen_width, ai_settings.screen_height)) # dimensões
     pygame.display.set_caption("Alien Invasion") # título da janela
+    play_button = Button(ai_settings, screen, "Play") # Botão de Play
     
     # Cria uma instância para armazenar estatísticas do jogo
     stats = GameStats(ai_settings)
@@ -45,7 +47,7 @@ def run_game():
             # Atualiza a posição dos alienígenas
             gf.update_aliens(ai_settings, stats, screen, ship, aliens, bullets)
 
-            # Atualiza a tela
-            gf.update_screen(ai_settings, screen, ship, aliens, bullets)
+        # Atualiza a tela
+        gf.update_screen(ai_settings, screen, stats, ship, aliens, bullets, play_button)
 
 run_game()

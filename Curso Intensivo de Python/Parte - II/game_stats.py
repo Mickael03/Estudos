@@ -6,7 +6,7 @@ class GameStats():
         
         self.ai_settings = ai_settings
         self.reset_stats()
-        self.game_active = True # Inicia a invasão Alienígena em um estado ativo
+        self.game_active = False # Inicia a invasão Alienígena em um estado inativo
     
     def reset_stats(self):
         """Inicializa os dados estatísticos que podem mudar durante o jogo."""
