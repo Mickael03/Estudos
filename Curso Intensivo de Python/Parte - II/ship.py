@@ -1,15 +1,19 @@
 import pygame
 
-class Ship():
+from pygame.sprite import Sprite
+
+class Ship(Sprite):
     """Uma classe para gerenciar a espaçonave."""
 
     def __init__(self, ai_settings, screen):
         """Inicializa a espaçonave e define sua posição inicial."""
+
+        super(Ship, self).__init__()
         self.screen = screen
         self.ai_settings = ai_settings
 
         # Carrega a imagem da espaçonave e obtém seu rect.
-        self.image = pygame.image.load('C:\\Users\\micka\\OneDrive\\Repositorios\\Livros\\Curso Intensivo de Python\\Parte - II\\imagens\\ship.png')
+        self.image = pygame.image.load('C:\\Users\\Mickael\\OneDrive\\Repositorios\\Livros\\Curso Intensivo de Python\\Parte - II\\imagens\\ship.png')
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
 
@@ -34,6 +38,10 @@ class Ship():
         if self.moving_left and self.rect.left > 0:
             self.center -= self.ai_settings.ship_speed_factor
             self.rect.centerx = self.center
+    
+    def center_ship(self):
+        """Centraliza a espaçonave na tela."""
+        self.center = self.screen_rect.centerx
         
     def blitme(self):
         """Desenha a espaçonave em sua posição atual."""
