@@ -1,5 +1,6 @@
-# Pasta dos dados de compilação do código
-**/__pycache__/
+# Ignora pastas de arquivos
+**/__pycache__/ # Arquivos compilados
+Dados Globais/  # Dados json para subprojeto a definir
 
 # Exclusão de arquivos PDF
-*.pdf
+*.pdf   # Por causa do livro texto dentro do repositório
