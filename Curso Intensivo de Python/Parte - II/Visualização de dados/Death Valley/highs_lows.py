@@ -33,7 +33,7 @@ plt.gcf().autofmt_xdate()
 # Configurações do gráfico
 plt.fill_between(dates, highs, lows, facecolor='blue', alpha=0.1)
 plt.title("Temperaturas no Vale da Morte", fontsize=16)
-plt.xlabel('', fontsize=12)
+plt.xlabel('Data', fontsize=12)
 plt.ylabel("Temperatura (F)", fontsize=12)
 plt.legend()
 
