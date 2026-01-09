@@ -3,9 +3,6 @@ import pygal
 import requests
 from pygal.style import LightColorizedStyle as LCS, LightenStyle as LS
 
-# Caminho do arquivo a ser salvo
-path = 'C:/Users/Mickael/OneDrive/Repositorios/Livros/Curso Intensivo de Python/Parte - II/API/'
-
 # Chamando a API do GitHub
 url = 'https://api.github.com/search/repositories?q=language:python&sort=stars'
 
@@ -47,4 +44,4 @@ chart = pygal.Bar(my_config, style=my_style)
 chart.title = 'Repositórios Python mais populares no GitHub'
 chart.x_labels = name
 chart.add('', plot_dicts)
-chart.render_to_file(path + 'plot_dicts.svg')
+chart.render_to_file('plot_dicts.svg')

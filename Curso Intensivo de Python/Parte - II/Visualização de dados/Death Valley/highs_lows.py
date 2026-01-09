@@ -3,10 +3,7 @@ import csv
 from matplotlib import pyplot as plt
 from datetime import datetime
 
-path = 'C:/Users/Mickael/OneDrive/Repositorios/Livros/Curso Intensivo de Python/Parte - II/Visualização de dados/Death Valley/'
-filename = 'death_valley.csv'
-
-with open(path + filename) as f:
+with open('death_valley.csv') as f:
     reader = csv.reader(f)
     header_row = next(reader)
 
@@ -37,5 +34,6 @@ plt.xlabel('Data', fontsize=12)
 plt.ylabel("Temperatura (F)", fontsize=12)
 plt.legend()
 
-plt.savefig(path[:] + 'highs_lows.png', dpi=600) # Salva a figura em um arquivo
+plt.savefig('highs_lows.png', dpi=600) # Salva a figura em um arquivo
+
 plt.show()

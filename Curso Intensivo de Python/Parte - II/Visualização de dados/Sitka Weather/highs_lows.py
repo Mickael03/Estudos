@@ -6,7 +6,7 @@ from datetime import datetime
 path = 'C:/Users/Mickael/OneDrive/Repositorios/Livros/Curso Intensivo de Python/Parte - II/Visualização de dados/Sitka Weather/'
 filename = 'sitka_weather.csv'
 
-with open(path + filename) as f:
+with open('sitka_weather.csv') as f:
     reader = csv.reader(f)
     header_row = next(reader)
 
@@ -68,6 +68,6 @@ ax[1].set_xticks(range(12, 62, 7))
 ax[1].set_ylabel("Frequência Absoluta", fontsize=10)
 ax[1].tick_params(axis='both', which='major', labelsize=10)
 
-plt.savefig(path[:] + 'highs_lows.png', dpi=600, bbox_inches='tight') # Salva a figura em um arquivo
+plt.savefig('highs_lows.png', dpi=600, bbox_inches='tight') # Salva a figura em um arquivo
 
 plt.show()

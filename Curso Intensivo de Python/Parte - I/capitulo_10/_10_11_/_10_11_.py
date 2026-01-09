@@ -12,4 +12,4 @@ while active:
     else:
         writer.writer()
 
-print('Seu número favorito é ' + read.read())
+print('Seu número favorito é : ' + read.read())

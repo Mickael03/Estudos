@@ -15,9 +15,8 @@ plt.tick_params(axis='both', which='major', labelsize=14)
 # Define o intervalo para cada eixo
 plt.axis([0,1100,0,1100000])
 
+# Salvar o gráfico
+plt.savefig('squares_plot.png', bbox_inches='tight')
+
 # Plotar o gráfico
 plt.show()
-
-""" Salvar o gráfico
-plt.savefig('squares_plot.png', bbox_inches='tight')
-"""

@@ -1,4 +1,4 @@
-path = 'c:/Users/Mickael/OneDrive/Projects/Curso Intensivo de Python/python_work/capitulo_10/Arquivos_txt/'
+path = 'R:/Livros/Curso Intensivo de Python/Parte - I/capitulo_10/Arquivos_txt/'
 
 filename = 'Alice in Wonderland.txt'
 

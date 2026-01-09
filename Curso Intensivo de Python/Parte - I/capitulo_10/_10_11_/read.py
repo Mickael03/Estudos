@@ -1,8 +1,9 @@
 import json
 
-def read(numero_favorito = 'numero_favorito.json',
-         path = 'C:/Users/Mickael/OneDrive/Projects/Curso Intensivo de Python/python_work/capitulo_10/_10_11_/'):
+def read(numero_favorito = 'numero_favorito.json'):
     
-    with open(path + numero_favorito, 'r') as f_obj:
+    with open(numero_favorito, 'r') as f_obj:
         numero = json.load(f_obj)
     return numero
+
+print(f'Meu número favorito e: {read()}')

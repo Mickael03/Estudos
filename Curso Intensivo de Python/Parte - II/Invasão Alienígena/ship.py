@@ -13,7 +13,7 @@ class Ship(Sprite):
         self.ai_settings = ai_settings
 
         # Carrega a imagem da espaçonave e obtém seu rect.
-        self.image = pygame.image.load('C:\\Users\\Mickael\\OneDrive\\Repositorios\\Livros\\Curso Intensivo de Python\\Parte - II\\imagens\\ship.png')
+        self.image = pygame.image.load('imagens\\ship.png')
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
 

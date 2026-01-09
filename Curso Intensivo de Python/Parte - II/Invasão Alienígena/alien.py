@@ -13,7 +13,7 @@ class Alien(Sprite):
         self.alien_speed_factor = 1
 
         # Carrega a imagem do alienígena e define seu atributo rect
-        self.image = pygame.image.load('C:\\Users\\Mickael\\OneDrive\\Repositorios\\Livros\\Curso Intensivo de Python\\Parte - II\\imagens\\alien.png')
+        self.image = pygame.image.load('imagens\\alien.png')
         self.rect = self.image.get_rect()
 
         # Inicia cada novo alienígena próximo à parte superior esquerda da tela

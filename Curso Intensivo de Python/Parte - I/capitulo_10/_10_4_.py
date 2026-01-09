@@ -1,6 +1,4 @@
-path = 'c:/Users/Mickael/OneDrive/Projects/Curso Intensivo de Python/python_work/capitulo_10/Arquivos_txt/'
-
-filename = path + 'guest_book.txt'
+path = 'R:/Livros/Curso Intensivo de Python/Parte - I/capitulo_10/Arquivos_txt/'
 
 active = True
 while active:
@@ -11,5 +9,5 @@ while active:
     if nome.lower() == 'q' :
         active = False
     else:
-        with open(filename,'a') as file_object:
+        with open(path + 'guest_book.txt','a') as file_object:
             file_object.write(nome + '\n')

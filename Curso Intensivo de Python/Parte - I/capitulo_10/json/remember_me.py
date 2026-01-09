@@ -1,6 +1,7 @@
 import json
 
-'''#código antes da 1° refatoração
+#código antes da 1° refatoração
+'''
 username = input('What is your name?: ')
 
 filename = 'username.json'
@@ -56,10 +57,8 @@ def greet_user():
 '''
 
 def get_stored_username():
-    file_path= 'C:/Users/Mickael/OneDrive/Projects/Curso Intensivo de Python/python_work/capitulo_10/json/'
-    filename = 'username.json'
     try:
-        with open(file_path + filename) as f_obj:
+        with open('username.json') as f_obj:
             username = json.load(f_obj)
     except FileNotFoundError:
         return None
@@ -67,10 +66,8 @@ def get_stored_username():
         return username
 
 def get_new_username():
-    file_path= 'C:/Users/Mickael/OneDrive/Projects/Curso Intensivo de Python/python_work/capitulo_10/json/'
-    filename = 'username.json'
     username = input('What is your name?: ')
-    with open(file_path + filename, 'w') as f_obj:
+    with open('username.json', 'w') as f_obj:
         json.dump(username,f_obj)
     return username
 

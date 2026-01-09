@@ -3,9 +3,6 @@ import json
 
 from operator import itemgetter
 
-# Caminho do arquivo a ser salvo
-path = 'C:/Users/Mickael/OneDrive/Repositorios/Livros/Curso Intensivo de Python/Parte - II/API/'
-
 # Faz uma chamada de API e armazena a resposta
 url = 'https://hacker-news.firebaseio.com/v0/topstories.json'
 
@@ -36,5 +33,5 @@ for submission_dict in submission_dicts:
     print("Comments:", submission_dict['comments'])
 
 # Salvando os dados em um arquivo JSON
-with open(path + 'hn_submissions.json', 'w') as arquivo:
+with open('hn_submissions.json', 'w') as arquivo:
     json.dump(submission_dicts, arquivo, indent=4)

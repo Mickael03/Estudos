@@ -11,7 +11,7 @@ def count_words(path, filename):
         num_words = len(words)
         print('The file ' + filename[:-4] + ' has about ' + str(num_words) + ' words.')
 
-path = 'c:/Users/Mickael/OneDrive/Projects/Curso Intensivo de Python/python_work/capitulo_10/Arquivos_txt/'
+path = 'R:/Livros/Curso Intensivo de Python/Parte - I/capitulo_10/Arquivos_txt/'
 filename = 'Alice in Wonderland.txt'
 
 count_words(path, filename)

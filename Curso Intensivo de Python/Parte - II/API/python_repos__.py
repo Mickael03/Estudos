@@ -1,9 +1,6 @@
 import requests
 import json
 
-# Caminho do arquivo a ser salvo
-path = 'C:/Users/Mickael/OneDrive/Repositorios/Livros/Curso Intensivo de Python/Parte - II/API/'
-
 # Chamando a API do GitHub
 url = 'https://api.github.com/search/repositories?q=language:python&sort=stars'
 
@@ -40,7 +37,7 @@ for i, repos_dict in enumerate(response_dict["items"]):
    print(f'Descrição: {repos_dict["description"]}\n')
 
 # Salvando os dados em um arquivo JSON
-with open(path + 'response_dict.json', 'w', encoding='utf-8') as arquivo:
+with open('response_dict.json', 'w', encoding='utf-8') as arquivo:
     json.dump(response_dict, arquivo, indent=4)
 
 # Informações sobre limites de uso da API

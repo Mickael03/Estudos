@@ -1,9 +1,9 @@
-file_path= 'C:/Users/Mickael/OneDrive/Projects/Curso Intensivo de Python/python_work/capitulo_10/Arquivos_txt/'
+path= 'R:/Livros/Curso Intensivo de Python/Parte - I/capitulo_10/Arquivos_txt/'
 
-file_path_cats = file_path + 'cats.txt'
-file_path_dogs = file_path + 'dogs.txt'
+file_cats = path + 'cats.txt'
+file_dogs = path + 'dogs.txt'
 
-paths = [file_path_cats,file_path_dogs]
+paths = [file_cats,file_dogs]
 
 def leitura(path):
     try:

@@ -1,7 +1,6 @@
-file_path= 'C:/Users/Mickael/OneDrive/Projects/Curso Intensivo de Python/python_work/capitulo_10/Arquivos_txt/'
-file_path = file_path + 'pi_digits.txt'
+path= 'R:/Livros/Curso Intensivo de Python/Parte - I/capitulo_10/Arquivos_txt/'
 
-with open(file_path) as file_object:
+with open(path + 'pi_digits.txt') as file_object:
     lines = file_object.readlines()
 
 pi_string = ''
@@ -13,7 +12,7 @@ print(pi_string)
 print(len(pi_string))
 print('.........\n\n')
 
-with open(file_path) as file_object:
+with open(path + 'pi_digits.txt') as file_object:
     lines = file_object.readlines()
 
 pi_string = ''
@@ -25,11 +24,7 @@ print(pi_string)
 print(len(pi_string))
 print('.........\n\n')
 
-filename = 'pi_million_digits.txt'
-file_path = file_path[:-13] + filename
-print(file_path)
-
-with open(file_path) as file_object:
+with open(path + 'pi_million_digits.txt') as file_object:
     lines = file_object.readlines()
 
 pi_string = ''

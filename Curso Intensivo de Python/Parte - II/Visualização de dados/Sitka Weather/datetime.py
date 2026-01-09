@@ -6,7 +6,7 @@ from datetime import datetime
 path = 'C:/Users/Mickael/OneDrive/Repositorios/Livros/Curso Intensivo de Python/Parte - II/Visualização de dados/Sitka Weather/'
 filename = 'sitka_weather.csv'
 
-with open(path + filename) as f:
+with open('sitka_weather.csv') as f:
     reader = csv.reader(f)
     header_row = next(reader)
 
@@ -39,6 +39,6 @@ plt.title("Temperaturas Máximas e Mínimas Diárias", fontsize=16)
 plt.gcf().autofmt_xdate() # Ajusta formatação da data no eixo x
 plt.legend() # Aplica a legenda"""
 
-plt.savefig(path[:] + 'datetime.png', dpi=600) # Salva a figura em um arquivo
+plt.savefig('datetime.png', dpi=600) # Salva a figura em um arquivo
 
 plt.show()
