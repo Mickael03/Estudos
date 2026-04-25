@@ -3,8 +3,16 @@
         "id": 0,
         "name": "Hero",
         "friends": [
+            0,
             1,
-            2
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
         ],
         "interesses": [
             "Hadoop",
@@ -20,9 +28,16 @@
         "id": 1,
         "name": "Dunn",
         "friends": [
+            1,
             0,
-            2,
-            3
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
         ],
         "interesses": [
             "NoSQL",
@@ -36,9 +51,16 @@
         "id": 2,
         "name": "Sue",
         "friends": [
+            1,
+            1,
             0,
             1,
-            3
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
         ],
         "interesses": [
             "Python",
@@ -53,9 +75,16 @@
         "id": 3,
         "name": "Chi",
         "friends": [
+            0,
             1,
-            2,
-            4
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
         ],
         "interesses": [
             "R",
@@ -69,8 +98,16 @@
         "id": 4,
         "name": "Thor",
         "friends": [
-            3,
-            5
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
         ],
         "interesses": [
             "machine learning",
@@ -83,9 +120,16 @@
         "id": 5,
         "name": "Clive",
         "friends": [
-            4,
-            6,
-            7
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
         ],
         "interesses": [
             "Python",
@@ -100,8 +144,16 @@
         "id": 6,
         "name": "Hicks",
         "friends": [
-            5,
-            8
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
         ],
         "interesses": [
             "statistics",
@@ -114,8 +166,16 @@
         "id": 7,
         "name": "Devin",
         "friends": [
-            5,
-            8
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
         ],
         "interesses": [
             "machine learning",
@@ -128,9 +188,16 @@
         "id": 8,
         "name": "Kate",
         "friends": [
-            6,
-            7,
-            9
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
         ],
         "interesses": [
             "neural networks",
@@ -143,7 +210,16 @@
         "id": 9,
         "name": "Klein",
         "friends": [
-            8
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
         ],
         "interesses": [
             "Hadoop",

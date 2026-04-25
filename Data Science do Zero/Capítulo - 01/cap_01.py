@@ -4,10 +4,13 @@
 import json
 import funcoes as fc
 
+# Caminho absoluto
+path = "R:/Livros/Data Science do Zero/arquivos/"
+
 # Abrir os arquivo json
-users = json.load(open("arquivos/users.json", encoding="utf-8"))             # Users
-interests = json.load(open("arquivos/interests.json", encoding="utf-8"))     # Interests
-friendships = json.load(open("arquivos/friendships.json", encoding="utf-8")) # Friendships
+users = json.load(open(path + "users.json", encoding="utf-8"))             # Users
+interests = json.load(open(path + "interests.json", encoding="utf-8"))     # Interests
+friendships = json.load(open(path + "friendships.json", encoding="utf-8")) # Friendships
 
 # Print das informações dos usuários
 print('User information:')
@@ -108,5 +111,5 @@ for user in users:
 print()
 
 # Salva em arquivo json
-with open("users_atual.json", "w", encoding="utf-8") as arquivo:
+with open(path + "users_atual.json", "w", encoding="utf-8") as arquivo:
     json.dump(users, arquivo, ensure_ascii=False, indent=4)

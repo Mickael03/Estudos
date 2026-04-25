@@ -27,5 +27,6 @@ long_line_behaviour=1
 long_line_column=72
 
 [files]
-current_page=0
-FILE_NAME_0=2926;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5CCapitulo%20-%2004%5Cvetore.py;0;4
+current_page=1
+FILE_NAME_0=2668;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5CCapitulo%20-%2004%5Cmatrizes.py;0;4
+FILE_NAME_1=3669;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5CCapítulo%20-%2001%5Ccap_01.py;0;4
