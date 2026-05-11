@@ -1,5 +1,8 @@
 import matplotlib.pyplot as plt
 
+# Caminho absoluto
+path = "R:/Livros/Data Science do Zero/arquivos/"
+
 # Lista de valores
 grades = [83,95,91,87,70,0,85,82,100,67,73,77,0]
 
@@ -33,7 +36,7 @@ plt.xlabel("Proximidade")
 plt.title("Distribuição das Notas do Teste 1")
 
 # Salva o gráfico
-plt.savefig("histograma.png")
+plt.savefig(path + "/graficos/" + "cap_03_histograma.png")
 
 # Mostrar o gráfico
 plt.show()

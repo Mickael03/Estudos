@@ -1,5 +1,8 @@
 import matplotlib.pyplot as plt
 
+# Caminho absoluto
+path = "R:/Livros/Data Science do Zero/arquivos/"
+
 test_1 = [99,90,85,97,80]
 test_2 = [100,85,60,90,70]
 
@@ -17,5 +20,5 @@ axs[1].set_ylabel("Nota do teste 2")
 axs[1].set_xlim([55,105])
 axs[1].set_ylim([55,105])
 
-plt.savefig("Comparação de escalas no scatter")
+plt.savefig(path + "/graficos/" + "cap_03_Comparação de escalas no scatter")
 plt.show()

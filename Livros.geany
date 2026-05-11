@@ -27,6 +27,13 @@ long_line_behaviour=1
 long_line_column=72
 
 [files]
-current_page=1
-FILE_NAME_0=2668;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5CCapitulo%20-%2004%5Cmatrizes.py;0;4
-FILE_NAME_1=3669;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5CCapítulo%20-%2001%5Ccap_01.py;0;4
+current_page=8
+FILE_NAME_0=173;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5Ccap_08.py;0;4
+FILE_NAME_1=3808;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5Ccap_04.py;0;4
+FILE_NAME_2=0;Python;0;EUTF-8;1;1;0;R%3A%5C01%20-%20Repositorios%5Cpcc_3e-main%5Cchapter_20%5Cstyling_learning_log%5Cll_project%5Casgi.py;0;4
+FILE_NAME_3=0;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5Ccap_09.py;0;4
+FILE_NAME_4=0;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5Cegrep.py;0;4
+FILE_NAME_5=0;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5CInternet.py;0;4
+FILE_NAME_6=0;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5Cline_count.py;0;4
+FILE_NAME_7=0;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5Cmost_common_words.py;0;4
+FILE_NAME_8=0;Python;0;EUTF-8;1;1;0;R%3A%5CLivros%5CData%20Science%20do%20Zero%5Cteste.py;0;4
