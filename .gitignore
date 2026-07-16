@@ -1,6 +1,8 @@
-# Ignora pastas de arquivos
-**/__pycache__/ # Arquivos compilados
-Dados Globais/  # Dados json para subprojeto a definir
+# Arquivos compilados do Python (o prefixo **/ garante que ignore em qualquer subpasta)
+**/__pycache__/
 
-# Exclusão de arquivos PDF
-*.pdf   # Por causa do livro texto dentro do repositório
+# Dados JSON para subprojeto a definir (Use aspas se o nome contiver espaços)
+"Dados Globais/"
+
+# Ignora todos os arquivos PDF (ex: livro texto dentro do repositório)
+*.pdf

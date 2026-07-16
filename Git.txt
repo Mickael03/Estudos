@@ -1,0 +1,57 @@
+Repositório Remoto:
+	git remote -v			# Verificar repositórios configurados
+	git fetch origin		# Buscar atualizações sem aplicar
+
+	# Mesclar ou Rebasear com o principal:
+		git merge origin/main
+		git rebase origin/main		
+ 
+	git pull origin main		# Puxar e atualizar diretamente (fetch + merge)
+	git pull			# Puxar e atualizar diretamente (branch já vinculada)
+
+# Merge: Combina o histórico da branch de origem com a branch de destino, criando um commit de merge.
+	Características:
+		1. Preserva o histórico completo, incluindo todos os commits originais.
+		2. Pode gerar um commit extra (o "merge commit").
+		3. O histórico fica não linear (aparece como ramificações no git log --graph).
+
+# Rebase: Pega os commits da branch de origem e os "reaplica" sobre a branch de destino, como se tivessem sido feitos em sequência.
+	Características:
+		1. Reescreve o histórico (os commits ganham novos hashes).
+		2. O histórico fica linear, sem commits de merge.
+		3. Mais limpo para leitura, mas pode ser arriscado se já compartilhado com outros.
+
+Stages e Commits:
+	git add			# Adicionar arquivos a área de Stage
+		.			# Adicionar todos os arquivos na área de Stage
+		<arquivo>		# Adicionar arquivo específico
+	
+	git reset		# Retirar todos os arquivos da área de Stage
+		<arquivo>		# Desfaz apenas arquivos específicos
+		--hard			# Voltar ao estado original do último commit
+
+	git commit		# Commits
+		-m <Mensagem>		#  Criar um commit com mensagem
+		--amend			# Editar mensagem do último commit
+
+Trabalho com Branches:
+	git branch			# Listar branches locais
+	git branch -a			# Listar branches remotas
+	git branch --merged		# Listar branches já mescladas
+	git branch --no-merged		# Listar branches não mescladas
+
+	git checkout <branch>		# Trocar de branch (checkout)
+
+Histórico e Recuperação:
+	git log		# Mostra todos os commits em ordem cronológica
+		--oneline:		# Hash abreviado e a mensagem
+		--stat			# Mostra estatísticas de arquivos modificados
+		--graph:		# Representação gráfica das branches e merges
+
+	git checkout <commit-hash>	# Voltar para um commit específico
+
+Limpeza e Organização:
+	git clean	# Remover arquivos não rastreados
+		-n: 			# Mostra o que seria apagado (Sem apagar)
+		-f:			# Força a remoção
+		-d: 			# Remove diretórios não rastreados
