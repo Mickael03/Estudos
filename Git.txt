@@ -1,51 +1,70 @@
 Repositório Remoto:
-	git remote -v			# Verificar repositórios configurados
-	git fetch origin		# Buscar atualizações sem aplicar
+	git remote -v			# Ver os repositórios remotos configurados
 
-	# Mesclar ou Rebasear com o principal:
-		git merge origin/main
-		git rebase origin/main		
- 
+	Envio de alterações (push):
+	git push		# Enviar os dados do repositório local para o GitHub
+		origin <branch>		# Enviar o commit de uma branch específica
+	
+	Recebimento de alterações (pull/fetch):
+	git fetch origin		# Puxar atualizações sem aplicar
+	git merge origin/main		# Junta o histórico remoto com o local criando um commit de merge caso haja diferença
+
 	git pull origin main		# Puxar e atualizar diretamente (fetch + merge)
-	git pull			# Puxar e atualizar diretamente (branch já vinculada)
+	git pull --rebase		# Puxar e atualizar diretamente (fetch + rebase)
+	
+	git pull			# Puxar e atualizar diretamente (branch atual)
 
-# Merge: Combina o histórico da branch de origem com a branch de destino, criando um commit de merge.
-	Características:
-		1. Preserva o histórico completo, incluindo todos os commits originais.
-		2. Pode gerar um commit extra (o "merge commit").
-		3. O histórico fica não linear (aparece como ramificações no git log --graph).
+	# Merge: Combina o histórico da branch de origem com a branch de destino, criando um commit de merge.
+		Características:
+			1. Preserva o histórico completo, incluindo todos os commits originais.
+			2. Pode gerar um commit extra (o "merge commit").
+			3. O histórico fica não linear (aparece como ramificações no git log --graph).
 
-# Rebase: Pega os commits da branch de origem e os "reaplica" sobre a branch de destino, como se tivessem sido feitos em sequência.
-	Características:
-		1. Reescreve o histórico (os commits ganham novos hashes).
-		2. O histórico fica linear, sem commits de merge.
-		3. Mais limpo para leitura, mas pode ser arriscado se já compartilhado com outros.
+	# Rebase: Pega os commits da branch de origem e os "reaplica" sobre a branch de destino, como se tivessem sido feitos em sequência.
+		Características:
+			1. Reescreve o histórico (os commits ganham novos hashes).
+			2. O histórico fica linear, sem commits de merge.
+			3. Mais limpo para leitura, mas pode ser arriscado se já compartilhado com outros.
+Merge
+	git merge <branch>
+		--no-edit	# Não abrir o editor de texto, usar a mensagem padrão do git
+		-m <mensagem>	# Mensagem de merge no comando
+		--about		# Aborta o merge
 
 Stages e Commits:
 	git add			# Adicionar arquivos a área de Stage
-		.			# Adicionar todos os arquivos na área de Stage
 		<arquivo>		# Adicionar arquivo específico
+		.			# Adicionar arquivos do diretório atual
+		-u			# Adicionar arquivos modificados e deletados (Sem Untracked)	
+		-A			# Atualizar a árvore de Trabalho inteira
+		--all			# Atualizar a árvore de Trabalho inteira
 	
 	git reset		# Retirar todos os arquivos da área de Stage
-		<arquivo>		# Desfaz apenas arquivos específicos
-		--hard			# Voltar ao estado original do último commit
+		<arquivo>			# Desfaz apenas arquivos específicos
+		--hard <hash_do_commit>		# Voltar ao estado original do último commit, ATENÇÃO EXTREMA: Apagar permanentemente quaisquer alterações
+	git revert <hash_do_commit>		# Cria um novo commit que desfaz as alterações daquele commit específico.
+	git checkout <hash_do_commit> -- .	# Isso restaura todos os arquivos para o estado daquele commit, mas não altera o histórico.
+
+	git restore --staged <arquivo>	# Versão Atualizada
 
 	git commit		# Commits
-		-m <Mensagem>		#  Criar um commit com mensagem
-		--amend			# Editar mensagem do último commit
+		-m <Mensagem>		# Criar um commit com mensagem
+		--amend			# Adiciona os arquivos do Stage a o último commit (Reescreve o histórico), ATENÇÃO EXTREMA: Altas chances de conflito em equipe
 
 Trabalho com Branches:
 	git branch			# Listar branches locais
-	git branch -a			# Listar branches remotas
+	git branch -r			# Lista apenas branch remotas
+	git branch -a			# Listar todas as branches (Locais + Remotas)
 	git branch --merged		# Listar branches já mescladas
 	git branch --no-merged		# Listar branches não mescladas
 
 	git checkout <branch>		# Trocar de branch (checkout)
+	git switch <branch>		# Versão Atualizada
 
 Histórico e Recuperação:
 	git log		# Mostra todos os commits em ordem cronológica
 		--oneline:		# Hash abreviado e a mensagem
-		--stat			# Mostra estatísticas de arquivos modificados
+		--stat:			# Mostra estatísticas de arquivos modificados
 		--graph:		# Representação gráfica das branches e merges
 
 	git checkout <commit-hash>	# Voltar para um commit específico

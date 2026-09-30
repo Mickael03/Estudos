@@ -1,0 +1,56 @@
+Ordenação das Bibliotecas:
+	1 - Bibliotecas Padrão do Python (Ex: unittest, math, etc.)
+	2 - Bibliotecas de Terceiros	 (Ex: numpy, pandas, matplotlib, etc. - instaladas via pip)
+	3 - Módulos Locais
+
+	Nota: Pular um linha entre cada grupo
+
+Naming Convention (Convenções de Nomenclatura):
+	Nome da variável ou função.
+		1 - Classes: PascalCase (Ex: SplineCubica, DetectorFraude)
+		2 - Funções e Métodos: snake_case (Ex: calcular_coeficientes(), verificar_condicao())
+		3 - Variáveis: snake_case (Ex: taxa_de_erro, quantidade_pontos)
+		4 - Constantes: UPPER_SNAKE_CASE (Ex: PI = 3.14159, MAX_ITERATIONS = 100)
+		5 - Variáveis Privadas: Prefixo _ (underscore) (Ex: _cache_interno)
+	Nota:
+		Pascalcase: Iniciais maiúsculas, sem underscores
+		snake_case: Letras minúsculas e underscores entre palavras
+		UPPER_SNAKE_CASE: Tudo maiúsculo com underscores
+		Variáveis privadas: Indicar que a variável/método é interno da classe e não deve ser acessado de fora.
+
+Docstrings (Documentação de Código)
+	São descrições entre """ """ logo abaixo da declaração da classe ou função.
+	1 - Funções:
+		"""
+		Breve descrição da função.
+		Args:
+			<variável> (<Type Hinting>): <Descrição>
+    		Returns:
+			<Type Hinting>: <Descrição>
+		Raises:
+			ValueError: <Descrição>
+    		"""
+	2 - Classes:
+		"""
+		Breve descrição da classe.
+		Atributos:
+			<variável> (<Type Hinting>): <Descrição>
+		"""
+
+Type Hinting:
+	1. Tipos Básicos (Built-ins): Nativos do Python a partir do 3.9
+		(int, str, dict, tuple, float, bool)
+		
+		Nota: Para versões anteriores (Py < 3.9), é necessário importar do módulo typing e utilizar as versões capitalizadas (Ex: List[int] em vez de 			list[int]). Tipos simples permanecem em minúsculas
+
+	2. Tipos de coleção: Quando se deseja especificar o que há dentro de um tipo básico:
+		(list[int], dict[str, float], tuple[int, str], set[int])
+
+			Nota: Para versões anteriores (Py < 3.9), é necessário importar do módulo typing e utilizar as versões capitalizadas (Ex: List[int] em vez de 			list[int]). Tipos simples permanecem em minúsculas
+
+	3. Tipos Avançados (Necessário o import da biblioteca typing)
+		Any: Qualquer tipo é aceito (desativa a verificação para aquela variável).
+		Optional[int]: int ou None.
+		Union[int, float]: int ou float.
+		Callable[[int, int], str]: Indicar que o parâmetro é uma função (A função recebe dois int e retorna string).
+		Literal['natural', 'fixado']: Define valores específicos permitidos (ex: Restringe a variável a apenas essas duas palavras).

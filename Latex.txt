@@ -1,0 +1,9 @@
+Classes de documento (`\documentclass{...}`): Definem a estrutura geral, hierarquia e o layout do arquivo.
+	As classes mais utilizadas e suas funções:
+	
+	1. article: Ideal para documentos curtos, não possui suporte para o comando de capítulos (`\chapter`).
+	2. report: Ideal para documentos de tamanho médio, suporta capítulos (`\chapter`) e costuma iniciar cada capítulo em uma nova página.
+	3. book: Livros e teses longas. Tem suporte a capítulos, divisões em partes/volumes, páginas de rosto e formatação de páginas pares e ímpares (frente e verso).
+	4. beamer: Utilizada para criar "slides". Transforma o documento em uma sequência de quadros (frames) estilizados.
+	5. standalone: Usada para criar imagens, gráficos ou equações isoladas. A página gerada ganha automaticamente o tamanho exato do conteúdo desenhado.
+	6. letter: Projetada para a escrita de cartas formais no padrão internacional.
