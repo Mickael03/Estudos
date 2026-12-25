@@ -1,5 +1,8 @@
 import matplotlib.pyplot as plt
 
+# Caminho absoluto
+path = "R:/Livros/Data Science do Zero/arquivos/"
+
 mentions = [500,404]
 years = [2013,2014]
 
@@ -19,5 +22,5 @@ axs[1].set_ylabel("Números de vezes que ouvimos dizer 'Data Science'")
 axs[1].set_xlabel("Ano")
 axs[1].set_title("Não tão grande agora")
 
-plt.savefig("grande_aumento.png")
+plt.savefig(path + "/graficos/" + "cap_03_grande_aumento.png")
 plt.show()

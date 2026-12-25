@@ -70,7 +70,7 @@ scatter(tenures, salarios)
 title('Experiência Vs Salário')
 ylabel('Salários')
 xlabel('Experiência')
-savefig('Tenures_vs_Salarios.png')
+savefig(path + '/graficos/' + 'Cap_01_Tenures_vs_Salarios.png')
 
 # Salários de acordo com os anos de experiência
 dicionario_salarios = {}
