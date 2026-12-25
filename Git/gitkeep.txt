@@ -1,0 +1,66 @@
+# Este arquivo garante que o Git mantenha a pasta "dados" no repositório.
+# O arquivo .gitkeep é uma convenção da comunidade e não faz parte dos recursos oficiais do Git.
+# Por padrão, o Git não versiona diretórios vazios.
+
+Como configurar no .gitignore:
+
+/dados/*             	# Ignora tudo dentro de /dados/
+!/dados/.gitkeep    	# Exceção à regra anterior para que apenas o arquivo .gitkeep seja rastreado
+
+# O uso de .gitkeep em pastas que precisam existir após o clone do projeto
+# garantindo que a estrutura de diretórios seja criada mesmo antes de existirem arquivos reais.
+
+Vantagem em relação à regra antiga:
+
+dados/*             	# Ignora apenas o primeiro nível, permitindo que arquivos dentro de subpastas sejam rastreados a usar "git add ."
+*/dados		    	    # Ignora qualquer diretório chamado dados que esteja exatamente um nível abaixo da raiz.
+
+Comparação de regras .gitignore
+
++-----------+---------------------------------------------+----------------------------------+
+| Regra     | O que ignora                                | Exemplo                          |
++-----------+-----------------------------------------------+--------------------------------+
+| */dados   | Diretórios chamados dados um nível abaixo   | src/dados/, teste/dados/         |
+|           | da raiz                                     |                                  |
++-----------+---------------------------------------------+----------------------------------+
+| /dados/   | Apenas a pasta dados na raiz do repositório | ./dados/                         |
++-----------+---------------------------------------------+----------------------------------+
+| dados/    | Qualquer pasta chamada dados em qualquer    | ./dados/, src/dados/, a/b/dados/ |
+|           | nível                                       |                                  |
++-----------+---------------------------------------------+----------------------------------+
+
+Exemplo de Estrutura:
+
+projeto/
+├── dados/			<- NÃO corresponde a */dados
+│   └── .gitkeep	(Mantém a pasta versionada, mas evita que arquivos internos sejam rastreados)
+├── src/
+│   └── dados/		<- corresponde a */dados
+└── teste/
+    └── dados/		<- corresponde a */dados
+└── .gitignore
+
+Resultados:
+
++-----------+---------------+------------+-------------+
+| Regra     | projeto/dados | src/dados  | teste/dados |   
++-----------+---------------+------------+-------------+
+| */dados   | Não ignora    | Ignora     | Ignora      |
++-----------+---------------+------------+-------------+
+| /dados/   | Ignora	    | Não ignora | Não ignora  |
++-----------+---------------+------------+-------------+
+| dados/    | Ignora	    | Ignora     | Ignora      |
++-----------+---------------+------------+-------------+
+
+Alternativa com .gitignore
+
+Exemplo:
+
+uploads/
+├── .gitignore
+
+conteúdo
+*
+!.gitignore
+
+Assim, a pasta é mantida no repositório, mas qualquer arquivo criado nela é ignorado.
