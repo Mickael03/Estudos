@@ -1,0 +1,23 @@
+# Funções a serem implementada
+
+0. frequencia de cada valor
+0.1 máxima frequencia
+0.2 minina frequencia
+1. Variância da amostra
+2. Desvio padrão da amostra
+3. Desvio médio
+4. Quantil e percentis
+
+estatistica/
+├── tendencia_central.py
+│   ├── media()
+│   ├── mediana()
+│   └── moda()
+├── dispersao.py
+│   ├── amplitude()
+│   ├── variancia()
+│   └── desvio_padrao()
+├── distribuicao.py
+│   ├── quartis()
+│   └── percentis()
+└── test/
