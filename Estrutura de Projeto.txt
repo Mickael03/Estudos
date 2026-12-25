@@ -1,0 +1,18 @@
+meu_projeto/
+│
+├── .venv/                  # Ambiente virtual (geralmente gerado automaticamente)
+├── src/                    # Código-fonte principal da aplicação
+│   ├── __init__.py
+│   ├── core/               # Configurações centrais, segurança, banco de dados
+│   ├── models/             # Modelos de dados (ORM, Pydantic, etc.)
+│   ├── services/           # Regras de negócio da aplicação
+│   └── utils/              # Funções utilitárias e ajudantes gerais
+│
+├── tests/                  # Testes automatizados (pytest, unittest)
+│   ├── __init__.py
+│   ├── unit/
+│   └── integration/
+│
+├── .gitignore
+├── README.md
+└── pyproject.toml          # Arquivo de dependências e configuração (Poetry, Hatch, etc.)
